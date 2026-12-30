@@ -114,7 +114,10 @@
       .then(function (r) { if (!r.ok) throw new Error("measurement.json " + r.status); return r.json(); })
       .then(function (m) {
         render(m);
-        return fetch("build.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        // Pages caches build.json by URL, so a returning visitor can read last
+        // deploy's build line. A cache-buster makes the line name the build the
+        // visitor is actually looking at.
+        return fetch("build.json?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
       })
       .then(function (b) {
         if (!b) return;
