@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>netram — a detection library's ATT&CK coverage, measured</title>
+<meta name="description" content="A Sigma rule library against MITRE ATT&CK's detection-strategy graph: how many tags the current model cannot support, and how many log sources the coverage actually costs.">
+<meta name="build" content="dev">
+<link rel="stylesheet" href="style.css?v=05f325db">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">netram<span class="dot">.</span></div>
+    <p class="tagline">what a detection library's ATT&amp;CK coverage is actually worth</p>
+    <nav><a href="#funnel">the funnel</a><a href="#bill">the bill</a><a href="#gaps">the gaps</a><a href="FACTS.md">facts</a><a href="https://github.com/Samrudh2006/netram">github</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="lead">
+  <h1>Coverage maps quote a field MITRE retired.</h1>
+  <p class="big">Every technique in the official ATT&amp;CK enterprise bundle used to carry a list of the data sources it needs. <span id="retired-line">…</span> The replacement is a graph: a technique points at detection strategies, a strategy points at analytics, an analytic names the data component it reads, and that component names the log channel. <strong>netram</strong> walks that graph for every rule in a published detection library and reports what the current model can and cannot support.</p>
+  <div class="pairs">
+    <div class="pair">
+      <div class="num" id="n-no-strategy">…</div>
+      <div class="lab">techniques with no detection strategy at all, of <span id="n-techniques">…</span> in the bundle</div>
+    </div>
+    <div class="pair">
+      <div class="num" id="n-no-component">…</div>
+      <div class="lab">techniques whose strategies name no log source, so no rule can be validated against them</div>
+    </div>
+  </div>
+</section>
+
+<section id="funnel">
+  <h2>The funnel</h2>
+  <p class="note">Each hop is a count of what survives it. Nothing is excluded silently: the rules that fall out at the logsource hop are counted and named below.</p>
+  <div id="funnel-rows" class="rows"></div>
+  <p class="note" id="funnel-note"></p>
+</section>
+
+<section id="bill">
+  <h2>What the coverage costs to collect</h2>
+  <p class="note">The techniques this library tags require <strong id="bill-count">…</strong> distinct log sources across <strong id="bill-families">…</strong> families. The twelve below are named most often by MITRE's analytics for those techniques.</p>
+  <div id="bill-rows" class="rows"></div>
+</section>
+
+<section id="gaps">
+  <h2>Where a tag has nothing behind it</h2>
+  <p class="note">Rules whose own log source family does not appear in any log source MITRE names for the technique they are tagged with. <span id="family-miss-count">…</span></p>
+  <div class="tablewrap"><table id="miss-table"><thead><tr><th>rule</th><th>logsource</th><th>tagged technique</th><th>log sources MITRE names for it</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="tactics">
+  <h2>Where the model is silent, by tactic</h2>
+  <div class="tablewrap"><table id="tactic-table"><thead><tr><th>tactic</th><th>techniques</th><th>no detection strategy</th><th>share</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="sources">
+  <h2>Sources, pinned</h2>
+  <dl id="source-list"></dl>
+  <p class="note">Every number above is written by <code>tools/measure.py</code> into <code>results/measurement.json</code>, which this page fetches; a second engine in <code>src/engine.js</code> recomputes the same fields from the same pinned files and <code>tools/engine_check.py</code> fails the build if the two disagree. FACTS.md carries the same numbers with the command that reproduces each one.</p>
+  <p class="note" id="build-line"></p>
+</section>
+
+<section id="notclaim">
+  <h2>What this does not claim</h2>
+  <ul class="plain">
+    <li>It does not claim a rule is wrong. A rule can detect real behaviour under a technique tag that MITRE has no strategy for; the tag is the library's own statement, and netram measures the statement against the model.</li>
+    <li>It does not claim the platform mapping is MITRE's. Sigma's logsource product is translated to an ATT&amp;CK platform by a published table in <code>tools/measure.py</code>; a product absent from that table is counted as unmapped, not guessed.</li>
+    <li>It does not claim the corpus is every Sigma rule ever written. It is the 3,163 files under <code>rules/</code> at one commit; the directories outside it are counted and named in FACTS.md.</li>
+    <li>It does not claim this is the first tool to map rules to ATT&amp;CK. It claims something narrower and checkable: that a coverage map reading <code>x_mitre_data_sources</code> is reading a field the bundle no longer carries, and that the count of unsupportable tags can be computed from the published sources.</li>
+  </ul>
+</section>
+
+</main>
+<footer class="wrap"><p id="foot"></p></footer>
+<script src="app.js?v=396c2837"></script>
+</body>
+</html>
