@@ -2,17 +2,17 @@
   "files": {
     "FACTS.md": "fb74d08ff4978b6d0fabb0597a944fc70230739e4bed9a03d3f4b183a8a47f17",
     "README.md": "0cd686336c61b9cd8e8460779319e53a1cf010431e023f2a7b140ce018762c6e",
-    "app.js": "396c2837cb8bd6b40977533e723e13e6a978122704a8de5d169bd8a1f866cab3",
+    "app.js": "c6ea6d6cb9e026cfcbfc1df228acbe5ed2f75c841c007de5e234c931186eb107",
     "data/attack.json": "249f929f330226465ee2f28410a764d199cd4429154ffb788d68a59b1a60ffa1",
     "data/components.json": "76a30a4cc67840cea3f5ade63a5c8accb0b24b2fedf7c985de4ada3c69a3ccf3",
     "data/sigma.json": "7e27dd0b591d69b344cf862cade984fca16ce2b40b589b0ebc17c3d64bef2cf3",
-    "index.html": "b406518f8be2fb466b4427a71d38b3d9d73a9a26d6e46e771a37b77507498917",
+    "index.html": "357f8a4127a462a0cd383e0310e85b5df1fc7d2d2674a0d7fe953888f714999f",
     "results/measurement.json": "9be2ccdbcdcad3107b208b35b137509f5486faf04e7c509240ba025f5e4b36f9",
     "style.css": "05f325dbc6bc37cd15a691d58a86bbde77c22c0173c77dee5c0e38bdf6265ec2"
   },
-  "generated": "2026-12-30T04:14:14Z",
+  "generated": "2026-12-30T04:28:34Z",
   "note": "The files listed here match commit <sha> byte for byte. build.json cannot name the commit that contains it, and the page's build meta tag is filled from this file at load, so those two are the only things outside the named commit.",
-  "sha": "40292333be98564bd6e27ca954ebc55bd6b6ab08",
-  "short": "4029233",
-  "tree": "99b4e8eb56e840635c27fdeb75f97331a235db31"
+  "sha": "3cd6145a5e615e3d7a9493728fa29fa357ff8fb4",
+  "short": "3cd6145",
+  "tree": "7b29a6a9b6fbd9f66472c391c977fd7d22730bf6"
 }

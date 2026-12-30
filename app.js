@@ -34,21 +34,34 @@
     el("n-techniques").textContent = fmt(c.techniques);
     el("n-no-component").textContent = fmt(c.without_component);
 
-    el("funnel-rows").innerHTML = [
-      row("rules parsed from rules/", f.rules_parsed, f.rules_parsed, s.sigma.dir + " @ " + String(s.sigma.commit).slice(0, 7)),
-      row("rules carrying an ATT&CK technique tag", f.rules_tagged, f.rules_parsed,
-        pct(f.rules_tagged, f.rules_parsed) + " of the corpus states which technique it detects"),
-      row("rule-technique instances", f.rule_technique_instances, f.rules_parsed,
-        "one rule can carry several tags; " + fmt(f.distinct_techniques) + " distinct techniques are named"),
-      row("instances whose technique has a detection strategy", f.instances_with_strategy, f.rule_technique_instances,
-        "MITRE publishes a strategy for every technique this library tags"),
-      row("… whose technique has a log source", f.instances_with_log_source, f.rule_technique_instances,
-        (f.rule_technique_instances - f.instances_with_log_source) + " instances point at a technique whose strategies name no log source"),
-      row("… whose rule logsource maps to a platform", f.instances_mapped_logsource, f.rule_technique_instances,
-        f.rules_unmapped_logsource + " rules have a logsource product with no ATT&CK platform in the published table"),
-      row("… where that platform matches an analytic", f.instances_platform_match, f.rule_technique_instances,
-        "the telemetry the rule runs on is the telemetry MITRE's analytics name")
-    ].join("");
+    // Each hop shows its own loss, not just its standing: a bar drawn 0-based
+    // against the corpus makes every early hop look full, which hides the drop
+    // the funnel exists to show.
+    var hops = [
+      ["rules parsed from rules/", f.rules_parsed,
+        s.sigma.dir + " @ " + String(s.sigma.commit).slice(0, 7)],
+      ["rules carrying an ATT&CK technique tag", f.rules_tagged,
+        pct(f.rules_tagged, f.rules_parsed) + " of the corpus states which technique it detects"],
+      ["rule-technique instances", f.rule_technique_instances,
+        "one rule can carry several tags; " + fmt(f.distinct_techniques) + " distinct techniques are named"],
+      ["instances whose technique has a detection strategy", f.instances_with_strategy,
+        "MITRE publishes a strategy for every technique this library tags"],
+      ["… whose technique has a log source", f.instances_with_log_source,
+        "the technique's strategies name no log source for the rest"],
+      ["… whose rule logsource maps to a platform", f.instances_mapped_logsource,
+        f.rules_unmapped_logsource + " rules have a logsource product with no ATT&CK platform in the published table"],
+      ["… where that platform matches an analytic", f.instances_platform_match,
+        "the telemetry the rule runs on is the telemetry MITRE's analytics name"]
+    ];
+    el("funnel-rows").innerHTML = hops.map(function (h, i) {
+      var delta = "";
+      if (i > 0) {
+        var d = h[1] - hops[i - 1][1];
+        delta = (d < 0 ? "\u2212" + fmt(-d) + " here" : "+" + fmt(d) + " here") +
+          " (" + pct(h[1], hops[i - 1][1]) + " of the hop above) · ";
+      }
+      return row(h[0], h[1], hops[0][1], delta + h[2]);
+    }).join("");
 
     el("funnel-note").textContent =
       "The two hops that lose the most are not errors in the walk: they are " +
