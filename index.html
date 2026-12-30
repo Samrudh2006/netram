@@ -50,6 +50,7 @@
 <section id="gaps">
   <h2>Where a tag has nothing behind it</h2>
   <p class="note">Rules whose own log source family does not appear in any log source MITRE names for the technique they are tagged with. <span id="family-miss-count">…</span></p>
+  <p class="note" id="no-log-source-line"></p>
   <div class="tablewrap"><table id="miss-table"><thead><tr><th>rule</th><th>logsource</th><th>tagged technique</th><th>log sources MITRE names for it</th></tr></thead><tbody></tbody></table></div>
 </section>
 
@@ -62,6 +63,7 @@
   <h2>Sources, pinned</h2>
   <dl id="source-list"></dl>
   <p class="note">Every number above is written by <code>tools/measure.py</code> into <code>results/measurement.json</code>, which this page fetches; a second engine in <code>src/engine.js</code> recomputes the same fields from the same pinned files and <code>tools/engine_check.py</code> fails the build if the two disagree. FACTS.md carries the same numbers with the command that reproduces each one.</p>
+  <p class="note" id="levels-line"></p>
   <p class="note" id="build-line"></p>
 </section>
 
@@ -77,6 +79,6 @@
 
 </main>
 <footer class="wrap"><p id="foot"></p></footer>
-<script src="app.js?v=11224a99"></script>
+<script src="app.js?v=ec8687a1"></script>
 </body>
 </html>

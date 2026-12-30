@@ -76,6 +76,16 @@
       return row(t.log_source, t.techniques, topMax, t.techniques + " tagged techniques name this log source");
     }).join("");
 
+    el("no-log-source-line").textContent = m.gaps.tagged_without_component.length
+      ? "Of the " + fmt(f.distinct_techniques) + " techniques this library tags, " +
+        m.gaps.tagged_without_component.length + " have a detection strategy but no log source at all (" +
+        m.gaps.tagged_without_component.join(", ") + "), so a rule tagged to them cannot be checked against the model."
+      : "";
+    el("levels-line").textContent =
+      "Rules by level: high " + fmt(m.levels.high || 0) + ", medium " + fmt(m.levels.medium || 0) +
+      ", low " + fmt(m.levels.low || 0) + ", critical " + fmt(m.levels.critical || 0) +
+      ", informational " + fmt(m.levels.informational || 0) + ", unset " + fmt(m.levels.unset || 0) +
+      ". Aggregation forms: " + fmt(m.aggregation_rules) + ". Correlation blocks: " + fmt(m.correlation_rules) + ".";
     el("family-miss-count").textContent = fmt(f.instances_family_miss) + " instances in this corpus.";
     el("miss-table").querySelector("tbody").innerHTML = m.gaps.family_miss_examples.map(function (g) {
       return "<tr><td>" + esc(g.rule) + "<div class='note'>" + esc(g.path) + "</div></td>" +
