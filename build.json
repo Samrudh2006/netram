@@ -10,9 +10,9 @@
     "results/measurement.json": "9be2ccdbcdcad3107b208b35b137509f5486faf04e7c509240ba025f5e4b36f9",
     "style.css": "05f325dbc6bc37cd15a691d58a86bbde77c22c0173c77dee5c0e38bdf6265ec2"
   },
-  "generated": "2026-12-30T04:28:34Z",
+  "generated": "2026-12-30T04:29:47Z",
   "note": "The files listed here match commit <sha> byte for byte. build.json cannot name the commit that contains it, and the page's build meta tag is filled from this file at load, so those two are the only things outside the named commit.",
-  "sha": "3cd6145a5e615e3d7a9493728fa29fa357ff8fb4",
-  "short": "3cd6145",
-  "tree": "7b29a6a9b6fbd9f66472c391c977fd7d22730bf6"
+  "sha": "b7a2d9741443f0415e75455104b2ae364b841fde",
+  "short": "b7a2d97",
+  "tree": "7c9d7ed88baa20e571eab5594bb7ca2f7935783c"
 }
