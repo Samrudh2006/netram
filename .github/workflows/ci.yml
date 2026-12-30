@@ -1,1 +1,26 @@
+name: checks
 
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  numbers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: the two engines agree
+        run: python3 tools/engine_check.py
+      - name: FACTS.md matches the measurement
+        run: python3 tools/facts.py --check
+      - name: assets are stamped with their own content hash
+        run: python3 tools/stamp.py --check
+      - name: the served files match the commit build.json names
+        run: python3 tools/build_info.py --check
