@@ -1,0 +1,646 @@
+{
+ "aggregation_rules": 0,
+ "by_tactic": {
+  "collection": {
+   "no_strategy": 0,
+   "techniques": 36
+  },
+  "command-and-control": {
+   "no_strategy": 10,
+   "techniques": 55
+  },
+  "credential-access": {
+   "no_strategy": 13,
+   "techniques": 75
+  },
+  "defense-impairment": {
+   "no_strategy": 0,
+   "techniques": 43
+  },
+  "discovery": {
+   "no_strategy": 1,
+   "techniques": 50
+  },
+  "execution": {
+   "no_strategy": 19,
+   "techniques": 78
+  },
+  "exfiltration": {
+   "no_strategy": 2,
+   "techniques": 22
+  },
+  "impact": {
+   "no_strategy": 5,
+   "techniques": 38
+  },
+  "initial-access": {
+   "no_strategy": 3,
+   "techniques": 24
+  },
+  "lateral-movement": {
+   "no_strategy": 10,
+   "techniques": 32
+  },
+  "persistence": {
+   "no_strategy": 31,
+   "techniques": 81
+  },
+  "privilege-escalation": {
+   "no_strategy": 26,
+   "techniques": 100
+  },
+  "reconnaissance": {
+   "no_strategy": 0,
+   "techniques": 46
+  },
+  "resource-development": {
+   "no_strategy": 0,
+   "techniques": 51
+  },
+  "stealth": {
+   "no_strategy": 41,
+   "techniques": 136
+  }
+ },
+ "catalog": {
+  "analytics": 1773,
+  "components": 109,
+  "strategies": 708,
+  "tagged_without_component": 6,
+  "tagged_without_strategy": 0,
+  "techniques": 867,
+  "techniques_carrying_retired_field": 0,
+  "with_strategy": 706,
+  "without_component": 211,
+  "without_strategy": 161
+ },
+ "collection_bill": {
+  "distinct_log_sources": 396,
+  "families": {
+   "ALB": 1,
+   "API": 1,
+   "AWS": 5,
+   "AndroidAttestation": 2,
+   "AndroidLogs": 4,
+   "Apple TCC Logs": 1,
+   "Application": 1,
+   "Application Log": 1,
+   "ApplicationLog": 9,
+   "ApplicationLogs": 1,
+   "Autoruns": 1,
+   "Certificate": 1,
+   "CloudTrail": 4,
+   "Command": 1,
+   "Defender for Identity": 1,
+   "Domain Name": 1,
+   "Drive": 1,
+   "EDR": 9,
+   "ESXiLogs": 2,
+   "ETW": 4,
+   "File": 1,
+   "FileIntegrity": 1,
+   "Firewall Audit Logs": 1,
+   "Firmware": 1,
+   "FirmwareLogs": 1,
+   "GCPAuditLogs": 1,
+   "Google Admin Audit": 1,
+   "IDS": 1,
+   "IntegrityCheck": 1,
+   "Internet Scan": 1,
+   "Logon Session": 1,
+   "M365Defender": 1,
+   "MDM": 1,
+   "Malware Repository": 1,
+   "Microsoft Entra ID Audit Logs": 1,
+   "Microsoft Graph API Logs": 1,
+   "MobileEDR": 1,
+   "MobiledEDR": 1,
+   "Module": 1,
+   "NIDS": 1,
+   "NSM": 9,
+   "NSX": 1,
+   "NetFlow": 1,
+   "Netfilter/iptables": 1,
+   "Network": 1,
+   "Network Share": 1,
+   "Network Traffic": 1,
+   "NetworkDevice": 2,
+   "NetworkProxy": 1,
+   "OEMAttestation": 1,
+   "Okta": 2,
+   "OpenBSM": 1,
+   "PF": 1,
+   "Persona": 1,
+   "Process": 1,
+   "SNMP": 1,
+   "Scheduled Job": 1,
+   "Script": 1,
+   "Sensor Health": 1,
+   "Service": 1,
+   "TelecomLogs": 2,
+   "Traffic": 1,
+   "User Account": 1,
+   "VPCFlowLogs": 1,
+   "VPN": 1,
+   "WIDS": 1,
+   "WLANLogs": 1,
+   "WebProxy": 1,
+   "WinEventLog": 37,
+   "Windows": 1,
+   "Windows Firewall Log": 1,
+   "android": 4,
+   "apache": 1,
+   "assetinventory": 1,
+   "auditd": 15,
+   "azure": 9,
+   "casb": 1,
+   "cloud": 1,
+   "cni": 1,
+   "container": 2,
+   "containerLogs": 1,
+   "containerd": 3,
+   "containers": 1,
+   "desktop": 1,
+   "device": 2,
+   "dns": 2,
+   "docker": 7,
+   "ebpf": 2,
+   "edr": 3,
+   "engineeringworkstation": 1,
+   "esxcli": 1,
+   "esxi": 11,
+   "esxis": 1,
+   "etw": 14,
+   "fileserver": 1,
+   "fim": 1,
+   "firmware": 5,
+   "fs": 8,
+   "fwupd": 1,
+   "gatekeeper/quarantine database": 1,
+   "gcp": 7,
+   "gpo": 1,
+   "historian": 1,
+   "iOS": 4,
+   "idp": 4,
+   "iptables": 1,
+   "journald": 4,
+   "kubernetes": 4,
+   "linux": 10,
+   "linuxsyslog": 1,
+   "m365": 13,
+   "macOS": 1,
+   "macos": 12,
+   "mobile": 2,
+   "netflow": 1,
+   "network": 2,
+   "networkconfig": 1,
+   "networkconfig ": 1,
+   "networkdevice": 13,
+   "opc": 1,
+   "opcua": 1,
+   "otids": 1,
+   "otndr": 1,
+   "perimeter": 1,
+   "prometheus": 1,
+   "saas": 31,
+   "saas-app": 1,
+   "sar": 1,
+   "scada": 1,
+   "serialgw": 1,
+   "snmp": 5,
+   "sysdig": 1,
+   "syslog": 2,
+   "systemd": 1,
+   "vendorapp": 1,
+   "vpn": 2,
+   "vpxd.log": 1,
+   "webproxy": 1,
+   "webserver": 1,
+   "windows": 1,
+   "wineventlog": 1,
+   "wireless": 2,
+   "zeek": 2
+  },
+  "top": [
+   {
+    "log_source": "linux:syslog",
+    "techniques": 369
+   },
+   {
+    "log_source": "auditd:SYSCALL",
+    "techniques": 368
+   },
+   {
+    "log_source": "macos:unifiedlog",
+    "techniques": 368
+   },
+   {
+    "log_source": "WinEventLog:Security",
+    "techniques": 366
+   },
+   {
+    "log_source": "esxi:vmkernel",
+    "techniques": 363
+   },
+   {
+    "log_source": "esxi:hostd",
+    "techniques": 354
+   },
+   {
+    "log_source": "iOS:unifiedlog",
+    "techniques": 351
+   },
+   {
+    "log_source": "WinEventLog:Sysmon",
+    "techniques": 349
+   },
+   {
+    "log_source": "ebpf:syscalls",
+    "techniques": 349
+   },
+   {
+    "log_source": "linux:osquery",
+    "techniques": 349
+   },
+   {
+    "log_source": "macos:osquery",
+    "techniques": 348
+   },
+   {
+    "log_source": "WinEventLog:System",
+    "techniques": 344
+   }
+  ]
+ },
+ "correlation_rules": 0,
+ "funnel": {
+  "distinct_techniques": 390,
+  "instances_family_miss": 312,
+  "instances_mapped_logsource": 3689,
+  "instances_platform_match": 3492,
+  "instances_with_log_source": 3821,
+  "instances_with_strategy": 3830,
+  "rule_technique_instances": 3830,
+  "rules_parsed": 3163,
+  "rules_tagged": 2818,
+  "rules_unmapped_logsource": 99
+ },
+ "gaps": {
+  "family_miss_examples": [
+   {
+    "log_sources": [
+     "AWS:CloudTrail",
+     "AndroidLogs:Framework",
+     "AndroidLogs:Kernel",
+     "CloudTrail:Signin",
+     "ESXiLogs:authlog",
+     "GCPAuditLogs:login.googleapis.com"
+    ],
+    "path": "rules/application/kubernetes/audit/kubernetes_audit_change_admission_controller.yml",
+    "product": "kubernetes",
+    "rule": "Kubernetes Admission Controller Modification",
+    "technique": "T1078"
+   },
+   {
+    "log_sources": [
+     "ALB:HTTPLogs",
+     "API:ConfigRepoAudit",
+     "AWS:CloudTrail",
+     "AWS:CloudWatch",
+     "AWS:VPCFlowLogs",
+     "AWS:bedrock"
+    ],
+    "path": "rules/application/kubernetes/audit/kubernetes_audit_change_admission_controller.yml",
+    "product": "kubernetes",
+    "rule": "Kubernetes Admission Controller Modification",
+    "technique": "T1552"
+   },
+   {
+    "log_sources": [
+     "AWS:CloudTrail",
+     "AWS:CloudWatch",
+     "AWS:bedrock",
+     "AndroidLogs:Framework",
+     "AndroidLogs:Kernel",
+     "Application Log"
+    ],
+    "path": "rules/application/kubernetes/audit/kubernetes_audit_change_admission_controller.yml",
+    "product": "kubernetes",
+    "rule": "Kubernetes Admission Controller Modification",
+    "technique": "T1552.007"
+   },
+   {
+    "log_sources": [
+     "AWS:CloudTrail",
+     "AWS:VPCFlowLogs",
+     "AndroidLogs:Framework",
+     "AndroidLogs:Kernel",
+     "M365Defender:DeviceNetworkEvents",
+     "MobileEDR:telemetry"
+    ],
+    "path": "rules/application/kubernetes/audit/kubernetes_audit_deployment_deleted.yml",
+    "product": "kubernetes",
+    "rule": "Deployment Deleted From Kubernetes Cluster",
+    "technique": "T1498"
+   },
+   {
+    "log_sources": [
+     "AWS:CloudTrail",
+     "AWS:CloudWatch",
+     "AWS:bedrock",
+     "AndroidLogs:FileSystem",
+     "AndroidLogs:Framework",
+     "Application Log"
+    ],
+    "path": "rules/application/kubernetes/audit/kubernetes_audit_events_deleted.yml",
+    "product": "kubernetes",
+    "rule": "Kubernetes Events Deleted",
+    "technique": "T1070"
+   },
+   {
+    "log_sources": [
+     "AWS:CloudTrail",
+     "AndroidLogs:Framework",
+     "AndroidLogs:Kernel",
+     "Command",
+     "EDR:AMSI",
+     "EDR:cli"
+    ],
+    "path": "rules/application/kubernetes/audit/kubernetes_audit_exec_into_container.yml",
+    "product": "kubernetes",
+    "rule": "Potential Remote Command Execution In Pod Container",
+    "technique": "T1609"
+   },
+   {
+    "log_sources": [
+     "AWS:CloudTrail",
+     "AndroidLogs:Framework",
+     "AndroidLogs:Kernel",
+     "CloudTrail:PutObject",
+     "EDR:file",
+     "EDR:memory"
+    ],
+    "path": "rules/application/kubernetes/audit/kubernetes_audit_hostpath_mount.yml",
+    "product": "kubernetes",
+    "rule": "Container With A hostPath Mount Created",
+    "technique": "T1611"
+   },
+   {
+    "log_sources": [
+     "AWS:CloudTrail",
+     "AndroidLogs:Framework",
+     "AndroidLogs:Kernel",
+     "CloudTrail:GetObject",
+     "CloudTrail:PutObject",
+     "EDR:Telemetry"
+    ],
+    "path": "rules/application/kubernetes/audit/kubernetes_audit_pod_in_system_namespace.yml",
+    "product": "kubernetes",
+    "rule": "Creation Of Pod In System Namespace",
+    "technique": "T1036.005"
+   },
+   {
+    "log_sources": [
+     "AWS:CloudTrail",
+     "AndroidLogs:Framework",
+     "AndroidLogs:Kernel",
+     "Command",
+     "EDR:AMSI",
+     "EDR:cli"
+    ],
+    "path": "rules/application/kubernetes/audit/kubernetes_audit_potential_enumeration_activity.yml",
+    "product": "kubernetes",
+    "rule": "Kubernetes Potential Enumeration Activity",
+    "technique": "T1609"
+   },
+   {
+    "log_sources": [
+     "AWS:CloudTrail",
+     "containerd:runtime",
+     "docker:daemon",
+     "kubernetes:apiserver"
+    ],
+    "path": "rules/application/kubernetes/audit/kubernetes_audit_potential_enumeration_activity.yml",
+    "product": "kubernetes",
+    "rule": "Kubernetes Potential Enumeration Activity",
+    "technique": "T1613"
+   }
+  ],
+  "tagged_without_component": [
+   "T1586.003",
+   "T1590",
+   "T1590.001",
+   "T1590.002",
+   "T1591.004",
+   "T1593.003"
+  ],
+  "without_strategy": [
+   "T1002",
+   "T1004",
+   "T1009",
+   "T1013",
+   "T1015",
+   "T1017",
+   "T1019",
+   "T1022",
+   "T1023",
+   "T1024",
+   "T1026",
+   "T1028",
+   "T1031",
+   "T1032",
+   "T1034",
+   "T1035",
+   "T1038",
+   "T1042",
+   "T1043",
+   "T1044",
+   "T1045",
+   "T1050",
+   "T1051",
+   "T1053.001",
+   "T1053.004",
+   "T1054",
+   "T1058",
+   "T1060",
+   "T1061",
+   "T1062",
+   "T1063",
+   "T1064",
+   "T1065",
+   "T1066",
+   "T1067",
+   "T1070.001",
+   "T1070.002",
+   "T1073",
+   "T1075",
+   "T1076",
+   "T1077",
+   "T1079",
+   "T1081",
+   "T1084",
+   "T1085",
+   "T1086",
+   "T1088",
+   "T1089",
+   "T1093",
+   "T1094",
+   "T1096",
+   "T1097",
+   "T1099",
+   "T1100",
+   "T1101",
+   "T1103",
+   "T1107",
+   "T1108",
+   "T1109",
+   "T1116",
+   "T1117",
+   "T1118",
+   "T1121",
+   "T1122",
+   "T1126",
+   "T1128",
+   "T1130",
+   "T1131",
+   "T1138",
+   "T1139",
+   "T1141",
+   "T1142",
+   "T1143",
+   "T1144",
+   "T1145",
+   "T1146",
+   "T1147",
+   "T1148",
+   "T1149",
+   "T1150",
+   "T1151",
+   "T1152",
+   "T1153",
+   "T1154",
+   "T1155",
+   "T1156",
+   "T1157",
+   "T1158",
+   "T1159",
+   "T1160",
+   "T1161",
+   "T1162",
+   "T1163",
+   "T1164",
+   "T1165",
+   "T1166",
+   "T1167",
+   "T1168",
+   "T1169",
+   "T1170",
+   "T1171",
+   "T1172",
+   "T1173",
+   "T1174",
+   "T1175",
+   "T1177",
+   "T1178",
+   "T1179",
+   "T1180",
+   "T1181",
+   "T1182",
+   "T1183",
+   "T1184",
+   "T1186",
+   "T1188",
+   "T1191",
+   "T1192",
+   "T1193",
+   "T1194",
+   "T1196",
+   "T1198",
+   "T1206",
+   "T1208",
+   "T1209",
+   "T1214",
+   "T1215",
+   "T1223",
+   "T1483",
+   "T1487",
+   "T1488",
+   "T1492",
+   "T1493",
+   "T1494",
+   "T1500",
+   "T1501",
+   "T1502",
+   "T1503",
+   "T1504",
+   "T1506",
+   "T1514",
+   "T1519",
+   "T1522",
+   "T1527",
+   "T1536",
+   "T1547.011",
+   "T1562",
+   "T1562.001",
+   "T1562.002",
+   "T1562.003",
+   "T1562.004",
+   "T1562.006",
+   "T1562.007",
+   "T1562.008",
+   "T1562.009",
+   "T1562.010",
+   "T1562.011",
+   "T1562.012",
+   "T1562.013",
+   "T1574.002",
+   "T1656",
+   "T1672"
+  ]
+ },
+ "levels": {
+  "critical": 65,
+  "high": 1299,
+  "informational": 22,
+  "low": 252,
+  "medium": 1180
+ },
+ "measurement": {
+  "generated": null
+ },
+ "report_sha256": "ddc60095239624d9b1ebb410472fbe54e26fea6b064a7b5e9c77c6ed07ecd98b",
+ "sources": {
+  "attack": {
+   "analytics": 1773,
+   "attack_version": null,
+   "bytes": 55674127,
+   "components": 109,
+   "data_sources": 38,
+   "file": "enterprise-attack.json",
+   "objects": 26875,
+   "sha256": "3c1241303e9bac247574e1754c37cb0c21358b322fa95e6475c454c279b0a577",
+   "strategies": 708,
+   "techniques": 867,
+   "techniques_with_retired_field": 0
+  },
+  "sigma": {
+   "commit": "7e5653f48a85fd2e12f79f2ead7451776e49dce0",
+   "commit_date": "2026-12-22T20:39:32+05:45",
+   "dir": "SigmaHQ/sigma",
+   "files_by_dir": {
+    "deprecated": 174,
+    "other": 1,
+    "rules": 3163,
+    "rules-compliance": 3,
+    "rules-dfir": 0,
+    "rules-emerging-threats": 475,
+    "rules-placeholder": 25,
+    "rules-threat-hunting": 141,
+    "unsupported": 87
+   },
+   "rule_files": 3163,
+   "scope": "rules/ only"
+  },
+  "sigma_rules_skipped": 0
+ }
+}
