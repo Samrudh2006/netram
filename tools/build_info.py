@@ -71,11 +71,33 @@ def build():
     return doc
 
 
+def have_commit(sha):
+    try:
+        git("cat-file", "-e", sha + "^{commit}")
+        return True
+    except subprocess.CalledProcessError:
+        return False
+
+
+def fetch_commit(sha):
+    """CI checks out one commit, so the commit build.json names is usually absent.
+    Fetch just that one so the comparison below is real rather than skipped."""
+    try:
+        git("fetch", "--depth", "1", "origin", sha)
+        return True
+    except subprocess.CalledProcessError:
+        return False
+
+
 def check():
     """Every listed file must match the named commit's blob, and the disk."""
     with open(OUT, encoding="utf-8") as fh:
         doc = json.load(fh)
     problems = []
+    if not have_commit(doc["sha"]):
+        if not fetch_commit(doc["sha"]):
+            problems.append("commit %s is not in this clone and could not be fetched, "
+                            "so the blobs it names cannot be checked" % doc["sha"][:7])
     for path, expected in sorted(doc["files"].items()):
         full = os.path.join(ROOT, path)
         if not os.path.exists(full):
