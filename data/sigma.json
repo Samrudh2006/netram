@@ -47784,6 +47784,7 @@
    "rules-threat-hunting": 141,
    "unsupported": 87
   },
+  "manifest_sha256": "d013f6d7ae81b8372c0c15f86db651ffff0aca88aaacb12cce2dab76f7eae9a6",
   "rule_files": 3163,
   "scope": "rules/ only"
  }

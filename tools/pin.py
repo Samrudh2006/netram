@@ -111,9 +111,12 @@ TAG = re.compile(r"^attack\.(t\d{4}(?:\.\d{3})?)$")
 
 def sigma():
     files = sorted(glob.glob(os.path.join(SIGMA, "rules", "**", "*.yml"), recursive=True))
+    pin_rows = []
     rules, skipped = [], []
     for p in files:
         rel = os.path.relpath(p, SIGMA)
+        with open(p, "rb") as fh:
+            pin_rows.append({"path": rel, "sha256": hashlib.sha256(fh.read()).hexdigest()})
         try:
             y = yaml.safe_load(open(p, encoding="utf-8"))
         except Exception as e:
@@ -146,11 +149,14 @@ def sigma():
         cdate = subprocess.check_output(["git", "-C", SIGMA, "log", "-1", "--format=%cI"], text=True).strip()
     except Exception:
         commit, cdate = None, None
+    manifest = "".join("%s  %s\n" % (r["sha256"], r["path"]) for r in sorted(pin_rows, key=lambda x: x["path"]))
+    manifest_sha = hashlib.sha256(manifest.encode()).hexdigest()
     by_dir = {}
     for d in ("rules", "rules-emerging-threats", "rules-threat-hunting", "rules-compliance",
               "rules-dfir", "rules-placeholder", "deprecated", "unsupported", "other"):
         by_dir[d] = len(glob.glob(os.path.join(SIGMA, d, "**", "*.yml"), recursive=True))
     return rules, skipped, {"dir": "SigmaHQ/sigma", "commit": commit, "commit_date": cdate,
+                            "manifest_sha256": manifest_sha,
                             "rule_files": len(files), "files_by_dir": by_dir,
                             "scope": "rules/ only"}
 

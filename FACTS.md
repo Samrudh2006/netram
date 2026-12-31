@@ -9,7 +9,7 @@ file and the measurement disagree, so the page and this page cannot drift apart.
 - ATT&CK bundle: `enterprise-attack.json`, 55674127 bytes, sha256 `3c1241303e9bac247574e1754c37cb0c21358b322fa95e6475c454c279b0a577`
 - Sigma corpus: `SigmaHQ/sigma` at commit `7e5653f48a85fd2e12f79f2ead7451776e49dce0` (2026-12-22T20:39:32+05:45), scope `rules/ only`, 3163 files, 0 unparseable
 - Files per directory in that clone: deprecated 174, other 1, rules 3163, rules-compliance 3, rules-dfir 0, rules-emerging-threats 475, rules-placeholder 25, rules-threat-hunting 141, unsupported 87.
-- Measurement report sha256: `ddc60095239624d9b1ebb410472fbe54e26fea6b064a7b5e9c77c6ed07ecd98b`
+- Measurement report sha256: `ff0cbd8fbd318389f4c6e043e6bd98b979682fda150db8919963d3ffe05b9211`
 
 ## Numbers
 

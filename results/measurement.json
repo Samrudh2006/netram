@@ -608,7 +608,7 @@
  "measurement": {
   "generated": null
  },
- "report_sha256": "ddc60095239624d9b1ebb410472fbe54e26fea6b064a7b5e9c77c6ed07ecd98b",
+ "report_sha256": "ff0cbd8fbd318389f4c6e043e6bd98b979682fda150db8919963d3ffe05b9211",
  "sources": {
   "attack": {
    "analytics": 1773,
@@ -638,6 +638,7 @@
     "rules-threat-hunting": 141,
     "unsupported": 87
    },
+   "manifest_sha256": "d013f6d7ae81b8372c0c15f86db651ffff0aca88aaacb12cce2dab76f7eae9a6",
    "rule_files": 3163,
    "scope": "rules/ only"
   },
