@@ -44,6 +44,11 @@ jobs:
           pip install --quiet sigma-cli pySigma-backend-splunk
           python3 tools/sigma_check.py
 
+      # A Zeek log's header is its schema; the check reorders every column and requires
+      # the same answer, so a reader that counts positions cannot pass.
+      - name: the Zeek capture reader reads the header, not the columns
+        run: python3 tools/capture_check.py
+
       # The deployed-site guard fetches the live site, so it cannot be a push gate: on the push
       # that adds a file the deploy serving it has not landed. Manual and nightly, and it exits 3
       # rather than red when the site cannot be reached.

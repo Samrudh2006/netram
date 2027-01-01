@@ -87,6 +87,35 @@ The compile claim is not this repo's opinion: `sigma_check.py` runs
 `sigma convert -t splunk` on every stub (and `-p splunk_windows` on the Windows ones, where
 the query must then name `source="WinEventLog:...`). CI installs `sigma-cli` and runs it.
 
+## Your own log: a Zeek capture
+
+The page asks what MITRE names for a technique. A capture answers half of that with the
+reader's own file:
+
+```bash
+python3 netram.py T1046 --capture datasets/zeek/conn.log
+python3 netram.py T1046 --capture -           # the same, from a pipe
+```
+
+A Zeek log carries its schema in its header - `#separator`, `#fields`, `#types`, `#path` -
+and `tools/capture.py` reads that header instead of counting columns, so a log whose
+fields are in a different order answers the same. `-` is an unset cell and `(empty)` an
+empty one; both are counted. A file with no header, a row with the wrong number of cells,
+or a `conn.log` with no `proto` column is refused by name rather than guessed at.
+
+The answer names the log, its field and row counts, and which of the sources MITRE names
+for that technique the capture can feed - a `conn.log` feeds `zeek:conn`, `NSM:Flow` and
+`NSM:Connections` and cannot feed `NSM:DNS`, however much the technique wants it.
+
+One honest split: the fields, rows and counts come from the file; the table from a Zeek
+log path to MITRE's source names is netram's, and the output says so. Where MITRE itself
+names the log (`zeek:conn`, `zeek:dns`, `zeek:ssl`) there is no mapping involved at all.
+
+`datasets/zeek/conn.log` is a real Zeek log - Zeek's own `btest` baseline - pinned by
+sha256 and named in `datasets/zeek/README.md`. `tools/capture_check.py` verifies that pin,
+then proves the header is the schema by reordering every column and requiring the same
+answer, and refuses a headerless file, a short row and a `conn.log` with no `proto`.
+
 ## What this does not claim
 
 - Not that a rule is wrong. A rule can detect real behaviour under a tag MITRE has no

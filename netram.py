@@ -7,6 +7,7 @@
     cat my_rule.yml | python3 netram.py -  the same, from a pipe
     python3 netram.py --techniques         every technique the corpus tags
     python3 netram.py T1543.001 --sigma    a Sigma rule for the telemetry this technique is missing
+    python3 netram.py T1046 --capture conn.log   what your Zeek log can feed for it
     python3 netram.py --sigma --list       the techniques where the corpus covers nothing MITRE names
 
 Nothing to install: this reads data/ask/, which is committed, with the Python standard
@@ -248,6 +249,26 @@ def main(argv):
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__.split("\n\n")[1])
         return 0 if argv else 2
+    if "--capture" in argv:
+        # A Zeek log is read by its own header, so this needs the file and a technique.
+        sys.path.insert(0, os.path.join(HERE, "tools"))
+        import capture
+        rest = [a for a in argv if a != "--capture"]
+        if len(rest) != 2:
+            print("netram: --capture takes a technique and a log: netram.py T1046 --capture conn.log")
+            return 2
+        technique, path = rest[0].upper(), rest[1]
+        text = sys.stdin.read() if path == "-" else open(path, encoding="utf-8", errors="replace").read()
+        cap = capture.parse(text)
+        entry = technique_entry(technique, meta())
+        if entry is None:
+            print("%s: the corpus carries no rule tagged with this technique, so there is nothing "
+                  "to measure a capture against." % technique)
+            return 0
+        print("%s%s" % (technique, " (%s)" % entry["name"] if entry["name"] else ""))
+        for line in capture.answer(cap, technique, entry):
+            print(line)
+        return 0 if not cap["problems"] else 2
     if "--sigma" in argv:
         # The stub writer lives in tools/ because it is a generator, not a reader of the
         # index; it reads the same data/ask shards this file does.
