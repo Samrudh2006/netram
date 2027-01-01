@@ -12,6 +12,17 @@ jobs:
   numbers:
     runs-on: ubuntu-latest
     steps:
+      # Depth 1, and that is deliberate rather than forgotten: the guards this job runs read
+      # only the commit in front of them. tools/build_info.py asks git for rev-parse HEAD and
+      # HEAD^{tree}; tools/stamp.py compares the record with the files on disk;
+      # tools/check_served_files.py fetches each runtime path from the live site. A depth-1
+      # clone was checked against all three on 2027-01-01 and passes.
+      #
+      # What would make this wrong: the moment one of those guards learns to read an ancestor -
+      # a record naming the commit before it, a pin to an older sha, a "how many commits behind"
+      # count - the clone cannot see it and the guard will answer about the window it has rather
+      # than refuse. At that point this needs fetch-depth: 0, and the guard should refuse a
+      # shallow clone outright rather than summarise one.
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
