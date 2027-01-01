@@ -6,13 +6,13 @@
     "data/attack.json": "249f929f330226465ee2f28410a764d199cd4429154ffb788d68a59b1a60ffa1",
     "data/components.json": "76a30a4cc67840cea3f5ade63a5c8accb0b24b2fedf7c985de4ada3c69a3ccf3",
     "data/sigma.json": "dc14270c43aa31dc57234de3371d1c4a0890c9d6168108f675bf91bf765a9d72",
-    "index.html": "8f35e3d3e269bb30048b5f72ca51a216972abe29bc065e6979de46bf4cd3d32f",
+    "index.html": "38abb32b322d5b830d2f8530dca8b48cf69a5e134cce8237cad21bfd1aae5ed6",
     "results/measurement.json": "7a29fdbfd78fa5af8b5d3bb93ad4ac7ca0ae4a09cd52d8622c458fe49e44f9a0",
-    "style.css": "05f325dbc6bc37cd15a691d58a86bbde77c22c0173c77dee5c0e38bdf6265ec2"
+    "style.css": "0f088a799218ef0344561d6abd4fa60e0ac22cffa8aa709f23689935e775d1c9"
   },
-  "generated": "2026-12-31T04:27:17Z",
+  "generated": "2027-01-01T08:19:42Z",
   "note": "The files listed here match commit <sha> byte for byte. build.json cannot name the commit that contains it, and the page's build meta tag is filled from this file at load, so those two are the only things outside the named commit.",
-  "sha": "76dcda5ef07c2e5ad8ff7d02f0f0286edbd58953",
-  "short": "76dcda5",
-  "tree": "431b98a2ea26a4111890ab7dc9c712f2312bea5a"
+  "sha": "a36ccc44048ff38dcfc65c364b816828ebbc461f",
+  "short": "a36ccc4",
+  "tree": "3f23ab3dfa483482ae5e784d521561e166aa9cf0"
 }
