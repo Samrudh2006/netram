@@ -1,0 +1,18 @@
+{
+  "capture.py": {
+    "reason": "a library: it reads a Zeek log's own header schema and says what it can feed, and tools/capture_check.py is what runs it against the fixtures in CI",
+    "route": "tools/capture_check.py"
+  },
+  "measure.py": {
+    "reason": "a generator, not a check: it computes every number the page prints into results/measurement.json, and the CI step that keeps it honest is tools/engine_check.py, which diffs the Python numbers against the browser's",
+    "route": "tools/engine_check.py"
+  },
+  "pin.py": {
+    "reason": "a manual tool: it turns the two published sources into the compact files the page reads, and those inputs are downloaded outside the repository, so it cannot run in a build",
+    "route": "manual"
+  },
+  "sigma_stub.py": {
+    "reason": "a library imported by tools/sigma_check.py, which is the step that exercises it",
+    "route": "tools/sigma_check.py"
+  }
+}

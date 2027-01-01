@@ -19,6 +19,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      # Before the guards, because a guard nothing runs is not a guard: this is the step that
+      # notices when one is added to tools/ and no step names it.
+      - name: every script in tools/ is run by a step or declared
+        run: python3 tools/tool_coverage.py
       - name: the two engines agree
         run: python3 tools/engine_check.py
       - name: FACTS.md matches the measurement
