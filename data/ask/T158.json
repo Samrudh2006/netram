@@ -1,0 +1,633 @@
+{
+ "shard": "T158",
+ "techniques": {
+  "T1580": {
+   "components": 3,
+   "deprecated": false,
+   "log_sources": [
+    "AWS:CloudTrail",
+    "azure:activity",
+    "gcp:audit",
+    "gcp:storage"
+   ],
+   "name": "Cloud Infrastructure Discovery",
+   "platforms": [
+    "IaaS"
+   ],
+   "revoked": false,
+   "rules": [
+    [
+     "rules/cloud/aws/cloudtrail/aws_enum_buckets.yml",
+     "Potential Bucket Enumeration on AWS",
+     "aws",
+     null,
+     "low",
+     0,
+     true
+    ]
+   ],
+   "strategies": 1,
+   "tactic": "discovery"
+  },
+  "T1584": {
+   "components": 5,
+   "deprecated": false,
+   "log_sources": [
+    "Domain Name",
+    "Internet Scan",
+    "NSM:Flow",
+    "dns:query",
+    "esxi:vmkernel"
+   ],
+   "name": "Compromise Infrastructure",
+   "platforms": [
+    "PRE"
+   ],
+   "revoked": false,
+   "rules": [
+    [
+     "rules/linux/auditd/syscall/lnx_auditd_susp_exe_folders.yml",
+     "Program Executions in Suspicious Folders",
+     "linux",
+     null,
+     "medium",
+     1,
+     false
+    ],
+    [
+     "rules/web/proxy_generic/proxy_webdav_external_execution.yml",
+     "Suspicious External WebDAV Execution",
+     null,
+     "proxy",
+     "high",
+     0,
+     null
+    ],
+    [
+     "rules/windows/builtin/system/microsoft_windows_windows_update_client/win_system_susp_system_update_error.yml",
+     "Windows Update Error",
+     "windows",
+     null,
+     "informational",
+     1,
+     false
+    ]
+   ],
+   "strategies": 1,
+   "tactic": "resource-development"
+  },
+  "T1586": {
+   "components": 2,
+   "deprecated": false,
+   "log_sources": [
+    "ALB:HTTPLogs",
+    "API:ConfigRepoAudit",
+    "AWS:VPCFlowLogs",
+    "EDR:hunting",
+    "IDS:TLSInspection",
+    "NSM:Connections",
+    "NSM:Content",
+    "NSM:DNS",
+    "NSM:FLow",
+    "NSM:Firewall",
+    "NSM:Flow",
+    "NSM:Inspection",
+    "NSM:TLS/HTTP",
+    "Netfilter/iptables",
+    "Network Traffic",
+    "NetworkDevice:IDS",
+    "Persona",
+    "TelecomLogs:SS7Signaling",
+    "Traffic",
+    "VPN:MobileProxy",
+    "WIDS:AssociationLogs",
+    "WebProxy:AccessLogs",
+    "WinEventLog:Microsoft-Windows-Windows Defender/Operational",
+    "WinEventLog:Sysmon",
+    "WinEventLog:System",
+    "WinEventLog:iis",
+    "apache:access_log",
+    "auditd:SYSCALL",
+    "azure:activity",
+    "azure:vpcflow",
+    "container:proxy",
+    "dns:querylog",
+    "docker:events",
+    "docker:stats",
+    "ebpf:syscalls",
+    "esxcli:network",
+    "esxi:vmkernel",
+    "esxi:vob",
+    "etw:Microsoft-Windows-NDIS-PacketCapture",
+    "etw:Microsoft-Windows-WinINet",
+    "gcp:audit",
+    "gcp:vpcflow",
+    "iOS:unifiedlog",
+    "linux:syslog",
+    "m365:office",
+    "macos:unifiedlog",
+    "networkconfig ",
+    "networkdevice:IDS",
+    "networkdevice:config",
+    "networkdevice:syslog",
+    "otids:ProtocolDecoder",
+    "saas:box",
+    "saas:confluence",
+    "webproxy:applog",
+    "zeek:conn",
+    "zeek:ssl"
+   ],
+   "name": "Compromise Accounts",
+   "platforms": [
+    "PRE"
+   ],
+   "revoked": false,
+   "rules": [
+    [
+     "rules/application/bitbucket/audit/bitbucket_audit_unauthorized_access_detected.yml",
+     "Bitbucket Unauthorized Access To A Resource",
+     "bitbucket",
+     null,
+     "critical",
+     0,
+     false
+    ],
+    [
+     "rules/application/bitbucket/audit/bitbucket_audit_unauthorized_full_data_export_triggered.yml",
+     "Bitbucket Unauthorized Full Data Export Triggered",
+     "bitbucket",
+     null,
+     "critical",
+     0,
+     false
+    ]
+   ],
+   "strategies": 1,
+   "tactic": "resource-development"
+  },
+  "T1586.003": {
+   "components": 0,
+   "deprecated": false,
+   "log_sources": [],
+   "name": "Cloud Accounts",
+   "platforms": [
+    "PRE"
+   ],
+   "revoked": false,
+   "rules": [
+    [
+     "rules/identity/okta/okta_suspicious_activity_enduser_report.yml",
+     "Okta Suspicious Activity Reported by End-user",
+     "okta",
+     null,
+     "high",
+     0,
+     false
+    ]
+   ],
+   "strategies": 1,
+   "tactic": "resource-development"
+  },
+  "T1587": {
+   "components": 3,
+   "deprecated": false,
+   "log_sources": [
+    "Internet Scan",
+    "Malware Repository",
+    "NSM:Flow"
+   ],
+   "name": "Develop Capabilities",
+   "platforms": [
+    "PRE"
+   ],
+   "revoked": false,
+   "rules": [
+    [
+     "rules/linux/auditd/syscall/lnx_auditd_susp_exe_folders.yml",
+     "Program Executions in Suspicious Folders",
+     "linux",
+     null,
+     "medium",
+     1,
+     false
+    ],
+    [
+     "rules/linux/process_creation/proc_creation_lnx_susp_hktl_execution.yml",
+     "Linux HackTool Execution",
+     "linux",
+     "process_creation",
+     "high",
+     1,
+     false
+    ],
+    [
+     "rules/windows/process_creation/proc_creation_win_hktl_purplesharp_indicators.yml",
+     "HackTool - PurpleSharp Execution",
+     "windows",
+     "process_creation",
+     "critical",
+     1,
+     false
+    ]
+   ],
+   "strategies": 1,
+   "tactic": "resource-development"
+  },
+  "T1587.001": {
+   "components": 2,
+   "deprecated": false,
+   "log_sources": [
+    "Malware Repository"
+   ],
+   "name": "Malware",
+   "platforms": [
+    "PRE"
+   ],
+   "revoked": false,
+   "rules": [
+    [
+     "rules/windows/builtin/msexchange/win_exchange_proxylogon_oabvirtualdir.yml",
+     "ProxyLogon MSExchange OabVirtualDirectory",
+     "windows",
+     null,
+     "critical",
+     1,
+     false
+    ],
+    [
+     "rules/windows/file/file_event/file_event_win_office_uncommon_file_startup.yml",
+     "Uncommon File Created In Office Startup Folder",
+     "windows",
+     "file_event",
+     "high",
+     1,
+     false
+    ],
+    [
+     "rules/windows/file/file_event/file_event_win_vhd_download_via_browsers.yml",
+     "VHD Image Download Via Browser",
+     "windows",
+     "file_event",
+     "medium",
+     1,
+     false
+    ],
+    [
+     "rules/windows/process_creation/proc_creation_win_pua_csexec.yml",
+     "PUA - CsExec Execution",
+     "windows",
+     "process_creation",
+     "high",
+     1,
+     false
+    ],
+    [
+     "rules/windows/process_creation/proc_creation_win_sysinternals_psexec_paexec_escalate_system.yml",
+     "PsExec/PAExec Escalation to LOCAL SYSTEM",
+     "windows",
+     "process_creation",
+     "high",
+     1,
+     false
+    ],
+    [
+     "rules/windows/process_creation/proc_creation_win_sysinternals_psexec_remote_execution.yml",
+     "Potential PsExec Remote Execution",
+     "windows",
+     "process_creation",
+     "high",
+     1,
+     false
+    ],
+    [
+     "rules/windows/process_creation/proc_creation_win_sysinternals_susp_psexec_paexec_flags.yml",
+     "Potential Privilege Escalation To LOCAL SYSTEM",
+     "windows",
+     "process_creation",
+     "high",
+     1,
+     false
+    ]
+   ],
+   "strategies": 1,
+   "tactic": "resource-development"
+  },
+  "T1588": {
+   "components": 4,
+   "deprecated": false,
+   "log_sources": [
+    "Certificate",
+    "Internet Scan",
+    "Malware Repository",
+    "NSM:Flow"
+   ],
+   "name": "Obtain Capabilities",
+   "platforms": [
+    "PRE"
+   ],
+   "revoked": false,
+   "rules": [
+    [
+     "rules/category/antivirus/av_relevant_files.yml",
+     "Antivirus - Relevant File Paths Alerts Signature",
+     null,
+     "antivirus",
+     "high",
+     0,
+     null
+    ],
+    [
+     "rules/windows/builtin/application/Other/win_av_relevant_match.yml",
+     "Relevant Anti-Virus Signature Keywords In Application Log",
+     "windows",
+     null,
+     "high",
+     1,
+     false
+    ]
+   ],
+   "strategies": 1,
+   "tactic": "resource-development"
+  },
+  "T1588.001": {
+   "components": 2,
+   "deprecated": false,
+   "log_sources": [
+    "Malware Repository"
+   ],
+   "name": "Malware",
+   "platforms": [
+    "PRE"
+   ],
+   "revoked": false,
+   "rules": [
+    [
+     "rules/linux/builtin/clamav/lnx_clamav_relevant_message.yml",
+     "Relevant ClamAV Message",
+     "linux",
+     null,
+     "high",
+     1,
+     false
+    ]
+   ],
+   "strategies": 1,
+   "tactic": "resource-development"
+  },
+  "T1588.002": {
+   "components": 1,
+   "deprecated": false,
+   "log_sources": [
+    "Malware Repository"
+   ],
+   "name": "Tool",
+   "platforms": [
+    "PRE"
+   ],
+   "revoked": false,
+   "rules": [
+    [
+     "rules/windows/process_creation/proc_creation_win_hktl_execution_via_imphashes.yml",
+     "Hacktool Execution - Imphash",
+     "windows",
+     "process_creation",
+     "critical",
+     1,
+     false
+    ],
+    [
+     "rules/windows/process_creation/proc_creation_win_hktl_execution_via_pe_metadata.yml",
+     "Hacktool Execution - PE Metadata",
+     "windows",
+     "process_creation",
+     "high",
+     1,
+     false
+    ],
+    [
+     "rules/windows/process_creation/proc_creation_win_renamed_sysinternals_debugview.yml",
+     "Renamed SysInternals DebugView Execution",
+     "windows",
+     "process_creation",
+     "high",
+     1,
+     false
+    ],
+    [
+     "rules/windows/process_creation/proc_creation_win_sysinternals_eula_accepted.yml",
+     "Potential Execution of Sysinternals Tools",
+     "windows",
+     "process_creation",
+     "low",
+     1,
+     false
+    ],
+    [
+     "rules/windows/registry/registry_set/registry_set_pua_sysinternals_execution_via_eula.yml",
+     "PUA - Sysinternal Tool Execution - Registry",
+     "windows",
+     "registry_set",
+     "low",
+     1,
+     false
+    ],
+    [
+     "rules/windows/registry/registry_set/registry_set_pua_sysinternals_renamed_execution_via_eula.yml",
+     "Suspicious Execution Of Renamed Sysinternals Tools - Registry",
+     "windows",
+     "registry_set",
+     "high",
+     1,
+     false
+    ],
+    [
+     "rules/windows/registry/registry_set/registry_set_pua_sysinternals_susp_execution_via_eula.yml",
+     "PUA - Sysinternals Tools Execution - Registry",
+     "windows",
+     "registry_set",
+     "medium",
+     1,
+     false
+    ],
+    [
+     "rules/windows/registry/registry_set/registry_set_renamed_sysinternals_eula_accepted.yml",
+     "Usage of Renamed Sysinternals Tools - RegistrySet",
+     "windows",
+     "registry_set",
+     "high",
+     1,
+     false
+    ],
+    [
+     "rules/windows/registry/registry_set/registry_set_susp_keyboard_layout_load.yml",
+     "Suspicious Keyboard Layout Load",
+     "windows",
+     "registry_set",
+     "medium",
+     1,
+     false
+    ]
+   ],
+   "strategies": 1,
+   "tactic": "resource-development"
+  },
+  "T1589": {
+   "components": 1,
+   "deprecated": false,
+   "log_sources": [
+    "ALB:HTTPLogs",
+    "API:ConfigRepoAudit",
+    "AWS:VPCFlowLogs",
+    "EDR:hunting",
+    "IDS:TLSInspection",
+    "NSM:Connections",
+    "NSM:Content",
+    "NSM:DNS",
+    "NSM:FLow",
+    "NSM:Firewall",
+    "NSM:Flow",
+    "NSM:Inspection",
+    "NSM:TLS/HTTP",
+    "Netfilter/iptables",
+    "Network Traffic",
+    "NetworkDevice:IDS",
+    "TelecomLogs:SS7Signaling",
+    "Traffic",
+    "VPN:MobileProxy",
+    "WIDS:AssociationLogs",
+    "WebProxy:AccessLogs",
+    "WinEventLog:Microsoft-Windows-Windows Defender/Operational",
+    "WinEventLog:Sysmon",
+    "WinEventLog:System",
+    "WinEventLog:iis",
+    "apache:access_log",
+    "auditd:SYSCALL",
+    "azure:activity",
+    "azure:vpcflow",
+    "container:proxy",
+    "dns:querylog",
+    "docker:events",
+    "docker:stats",
+    "ebpf:syscalls",
+    "esxcli:network",
+    "esxi:vmkernel",
+    "esxi:vob",
+    "etw:Microsoft-Windows-NDIS-PacketCapture",
+    "etw:Microsoft-Windows-WinINet",
+    "gcp:audit",
+    "gcp:vpcflow",
+    "iOS:unifiedlog",
+    "linux:syslog",
+    "m365:office",
+    "macos:unifiedlog",
+    "networkconfig ",
+    "networkdevice:IDS",
+    "networkdevice:config",
+    "networkdevice:syslog",
+    "otids:ProtocolDecoder",
+    "saas:box",
+    "saas:confluence",
+    "webproxy:applog",
+    "zeek:conn",
+    "zeek:ssl"
+   ],
+   "name": "Gather Victim Identity Information",
+   "platforms": [
+    "PRE"
+   ],
+   "revoked": false,
+   "rules": [
+    [
+     "rules/cloud/azure/identity_protection/azure_identity_protection_leaked_credentials.yml",
+     "Azure AD Account Credential Leaked",
+     "azure",
+     null,
+     "high",
+     1,
+     false
+    ]
+   ],
+   "strategies": 1,
+   "tactic": "reconnaissance"
+  },
+  "T1589.002": {
+   "components": 1,
+   "deprecated": false,
+   "log_sources": [
+    "ALB:HTTPLogs",
+    "API:ConfigRepoAudit",
+    "AWS:VPCFlowLogs",
+    "EDR:hunting",
+    "IDS:TLSInspection",
+    "NSM:Connections",
+    "NSM:Content",
+    "NSM:DNS",
+    "NSM:FLow",
+    "NSM:Firewall",
+    "NSM:Flow",
+    "NSM:Inspection",
+    "NSM:TLS/HTTP",
+    "Netfilter/iptables",
+    "Network Traffic",
+    "NetworkDevice:IDS",
+    "TelecomLogs:SS7Signaling",
+    "Traffic",
+    "VPN:MobileProxy",
+    "WIDS:AssociationLogs",
+    "WebProxy:AccessLogs",
+    "WinEventLog:Microsoft-Windows-Windows Defender/Operational",
+    "WinEventLog:Sysmon",
+    "WinEventLog:System",
+    "WinEventLog:iis",
+    "apache:access_log",
+    "auditd:SYSCALL",
+    "azure:activity",
+    "azure:vpcflow",
+    "container:proxy",
+    "dns:querylog",
+    "docker:events",
+    "docker:stats",
+    "ebpf:syscalls",
+    "esxcli:network",
+    "esxi:vmkernel",
+    "esxi:vob",
+    "etw:Microsoft-Windows-NDIS-PacketCapture",
+    "etw:Microsoft-Windows-WinINet",
+    "gcp:audit",
+    "gcp:vpcflow",
+    "iOS:unifiedlog",
+    "linux:syslog",
+    "m365:office",
+    "macos:unifiedlog",
+    "networkconfig ",
+    "networkdevice:IDS",
+    "networkdevice:config",
+    "networkdevice:syslog",
+    "otids:ProtocolDecoder",
+    "saas:box",
+    "saas:confluence",
+    "webproxy:applog",
+    "zeek:conn",
+    "zeek:ssl"
+   ],
+   "name": "Email Addresses",
+   "platforms": [
+    "PRE"
+   ],
+   "revoked": false,
+   "rules": [
+    [
+     "rules/windows/powershell/powershell_script/posh_ps_potential_unconstrained_delegation_discovery.yml",
+     "Potential Unconstrained Delegation Discovery Via Get-ADComputer - ScriptBlock",
+     "windows",
+     "ps_script",
+     "medium",
+     0,
+     false
+    ]
+   ],
+   "strategies": 1,
+   "tactic": "reconnaissance"
+  }
+ }
+}

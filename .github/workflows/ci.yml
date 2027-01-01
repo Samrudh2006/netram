@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * *'
 
 jobs:
   numbers:
@@ -24,3 +27,19 @@ jobs:
         run: python3 tools/stamp.py --check
       - name: the served files match the commit build.json names
         run: python3 tools/build_info.py --check
+
+      # The check's index is written from the two data files, so it is checked against them
+      # rather than regenerated silently; ask_check also proves the command line and the page
+      # answer what the data says, including the three edge cases.
+      - name: the ask index is what tools/ask_index.py would write
+        run: python3 tools/ask_index.py --check
+
+      - name: the index, the command line and the data agree
+        run: python3 tools/ask_check.py
+
+      # The deployed-site guard fetches the live site, so it cannot be a push gate: on the push
+      # that adds a file the deploy serving it has not landed. Manual and nightly, and it exits 3
+      # rather than red when the site cannot be reached.
+      - name: the deployed site serves every file the page fetches
+        if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
+        run: python3 tools/check_served_files.py

@@ -6,14 +6,14 @@
 <title>netram — a detection library's ATT&CK coverage, measured</title>
 <meta name="description" content="A Sigma rule library against MITRE ATT&CK's detection-strategy graph: how many tags the current model cannot support, and how many log sources the coverage actually costs.">
 <meta name="build" content="dev">
-<link rel="stylesheet" href="style.css?v=0f088a79">
+<link rel="stylesheet" href="style.css?v=003c2eff">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <div class="brand">netram<span class="dot">.</span></div>
     <p class="tagline">what a detection library's ATT&amp;CK coverage is actually worth</p>
-    <nav><a href="#funnel">the funnel</a><a href="#bill">the bill</a><a href="#gaps">the gaps</a><a href="FACTS.md">facts</a><a href="https://github.com/Samrudh2006/netram">github</a></nav>
+    <nav><a href="#now">use now</a><a href="#funnel">the funnel</a><a href="#bill">the bill</a><a href="#gaps">the gaps</a><a href="FACTS.md">facts</a><a href="https://github.com/Samrudh2006/netram">github</a></nav>
   </div>
 </header>
 
@@ -32,6 +32,25 @@
       <div class="lab">techniques whose strategies name no log source, so no rule can be validated against them</div>
     </div>
   </div>
+</section>
+
+<section id="now">
+  <h2>Use now</h2>
+  <p class="note">Type an ATT&amp;CK technique id, or paste a Sigma rule. The answer comes from the same pinned
+  bundle and rule corpus the rest of this page measures, fetched as one shard of a static index, so nothing is
+  asked of a server and no key is needed. <strong>T1059.001</strong>, <strong>T1053.002</strong> and
+  <strong>T1048</strong> are good ids to start with.</p>
+  <form id="ask-form" class="ask" autocomplete="off">
+    <label for="ask-input" class="visually-hidden">a technique id, or a Sigma rule</label>
+    <textarea id="ask-input" rows="1" spellcheck="false" placeholder="T1059.001, or paste a Sigma rule" aria-describedby="ask-status"></textarea>
+    <button id="ask-go" type="submit">Check</button>
+  </form>
+  <p id="ask-status" class="note" role="status" aria-live="polite">Nothing checked yet.</p>
+  <div id="ask-out"></div>
+  <p class="note">What it cannot tell you: it reports what MITRE's model names for a technique and whether a
+  rule's own logsource family appears there. A rule can detect real behaviour under a tag the model has no
+  strategy for, so a family miss is the library's statement meeting the model's silence, not a claim that the
+  rule is wrong.</p>
 </section>
 
 <section id="funnel">
@@ -79,6 +98,6 @@
 
 </main>
 <footer class="wrap"><p id="foot"></p></footer>
-<script src="app.js?v=ec8687a1"></script>
+<script src="app.js?v=2c38b8f2"></script>
 </body>
 </html>
