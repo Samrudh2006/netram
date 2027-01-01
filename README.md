@@ -52,6 +52,41 @@ and a clone at `$SIGMA_DIR`. The bundle is the official
 [attack-stix-data](https://github.com/mitre-attack/attack-stix-data) enterprise collection;
 its sha256 is recorded in `data/attack.json` so a different snapshot cannot pass silently.
 
+## The gap as a file: Sigma stubs
+
+The page says where a technique's rules carry a log source family MITRE never names for
+it. For 28 techniques that is every rule tagged with the technique, so the sentence is
+"the gap is the library's". Those sentences are also files:
+
+```bash
+python3 netram.py T1543.001 --sigma     # one stub, to stdout
+python3 netram.py --sigma --list        # the 28, and which of them Sigma can model
+python3 netram.py --sigma --out stubs/  # write them all
+python3 tools/sigma_check.py            # the committed stubs, checked and compiled
+```
+
+`stubs/` holds 21 of them: a Sigma rule whose logsource is a source MITRE names for the
+technique and the corpus carries no rule in. The other 7 name only telemetry Sigma has no
+logsource for (Internet Scan, Malware Repository, NSM:Flow), and the tool says so instead
+of inventing one.
+
+A stub is not a detection. Its selection is the technique's name as a keyword and its own
+description says the fields are the analyst's to write; `level` is `low` for the same
+reason. What it gets right is the logsource, spelled the way Sigma spells it, which is the
+part a hand-written rule usually gets wrong.
+
+**Two emitters, one shape.** [loghawk](https://github.com/Samrudh2006/loghawk) exports
+Sigma from its findings (`loghawk/export.py`, `to_sigma`), and that shape is the reference
+here: the same field order, `status: experimental`, uuid5 ids, `attack.tXXXX` tags.
+`tools/sigma_check.py` holds loghawk's field list and fails when a stub stops matching it.
+The two deliberate differences: the detection block is `keywords` rather than a selection
+of event fields, because a stub has none, and `level` is always `low`. Change one emitter,
+change the other.
+
+The compile claim is not this repo's opinion: `sigma_check.py` runs
+`sigma convert -t splunk` on every stub (and `-p splunk_windows` on the Windows ones, where
+the query must then name `source="WinEventLog:...`). CI installs `sigma-cli` and runs it.
+
 ## What this does not claim
 
 - Not that a rule is wrong. A rule can detect real behaviour under a tag MITRE has no

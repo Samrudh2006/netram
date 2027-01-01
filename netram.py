@@ -6,6 +6,8 @@
     python3 netram.py my_rule.yml          a Sigma rule you wrote or downloaded
     cat my_rule.yml | python3 netram.py -  the same, from a pipe
     python3 netram.py --techniques         every technique the corpus tags
+    python3 netram.py T1543.001 --sigma    a Sigma rule for the telemetry this technique is missing
+    python3 netram.py --sigma --list       the techniques where the corpus covers nothing MITRE names
 
 Nothing to install: this reads data/ask/, which is committed, with the Python standard
 library only. The page reads the same files, so the answer you get here and the answer
@@ -246,6 +248,16 @@ def main(argv):
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__.split("\n\n")[1])
         return 0 if argv else 2
+    if "--sigma" in argv:
+        # The stub writer lives in tools/ because it is a generator, not a reader of the
+        # index; it reads the same data/ask shards this file does.
+        sys.path.insert(0, os.path.join(HERE, "tools"))
+        import sigma_stub
+        rest = [a for a in argv if a != "--sigma"]
+        if not rest:
+            print("netram: --sigma needs a technique id, or --list or --out DIR for the whole set")
+            return 2
+        return sigma_stub.main(rest)
     m = meta()
     if argv[0] == "--techniques":
         for t, e in sorted(m["techniques"].items()):

@@ -1,0 +1,20 @@
+title: "T1546.014 Emond over macos:auth, which the corpus does not cover"
+id: 98f6a908-1f92-57f1-9720-50547031b1a7
+status: experimental
+description: "A starting rule, not a detection. netram measured 1 rule tagged T1546.014 (Emond) and none of them carries a log source family MITRE's detection model names for it: MITRE names macos:auth and the corpus carries no rule there. The keywords below are the technique's name and nothing else; write the fields this telemetry actually carries before you rely on this rule. Sigma has no logsource for macos:auth itself; product macos / category process_creation is the stand-in, so the fields below have to be read against the telemetry you actually collect."
+references:
+  - https://attack.mitre.org/techniques/T1546/014/
+  - https://github.com/Samrudh2006/netram
+author: Samrudh Dwivedula
+logsource:
+  product: macos
+  category: process_creation
+detection:
+  keywords:
+    - emond
+  condition: keywords
+falsepositives:
+  - "A match on the technique's name over this telemetry; expect benign hits until the selection is written"
+level: low
+tags:
+  - attack.t1546.014

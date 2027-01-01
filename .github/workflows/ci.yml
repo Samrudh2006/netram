@@ -37,6 +37,13 @@ jobs:
       - name: the index, the command line and the data agree
         run: python3 tools/ask_check.py
 
+      # A stub that a backend cannot compile is not an export. sigma-cli and the splunk
+      # backend are the reference compiler, so the claim is checked by running it.
+      - name: the Sigma stubs are loghawk's shape and every one compiles
+        run: |
+          pip install --quiet sigma-cli pySigma-backend-splunk
+          python3 tools/sigma_check.py
+
       # The deployed-site guard fetches the live site, so it cannot be a push gate: on the push
       # that adds a file the deploy serving it has not landed. Manual and nightly, and it exits 3
       # rather than red when the site cannot be reached.

@@ -1,0 +1,20 @@
+title: "T1069.003 Cloud Groups over AWS:CloudTrail, which the corpus does not cover"
+id: 9c293dba-22d3-5a66-9f40-3bbf0220258b
+status: experimental
+description: "A starting rule, not a detection. netram measured 1 rule tagged T1069.003 (Cloud Groups) and none of them carries a log source family MITRE's detection model names for it: MITRE names AWS:CloudTrail and the corpus carries no rule there. The keywords below are the technique's name and nothing else; write the fields this telemetry actually carries before you rely on this rule."
+references:
+  - https://attack.mitre.org/techniques/T1069/003/
+  - https://github.com/Samrudh2006/netram
+author: Samrudh Dwivedula
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  keywords:
+    - cloud groups
+  condition: keywords
+falsepositives:
+  - "A match on the technique's name over this telemetry; expect benign hits until the selection is written"
+level: low
+tags:
+  - attack.t1069.003

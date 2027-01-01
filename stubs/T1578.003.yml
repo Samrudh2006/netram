@@ -1,0 +1,20 @@
+title: "T1578.003 Delete Cloud Instance over AWS:CloudTrail, which the corpus does not cover"
+id: 2e326784-9d2c-5299-94a4-67a6780702ad
+status: experimental
+description: "A starting rule, not a detection. netram measured 1 rule tagged T1578.003 (Delete Cloud Instance) and none of them carries a log source family MITRE's detection model names for it: MITRE names AWS:CloudTrail and the corpus carries no rule there. The keywords below are the technique's name and nothing else; write the fields this telemetry actually carries before you rely on this rule."
+references:
+  - https://attack.mitre.org/techniques/T1578/003/
+  - https://github.com/Samrudh2006/netram
+author: Samrudh Dwivedula
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  keywords:
+    - delete cloud instance
+  condition: keywords
+falsepositives:
+  - "A match on the technique's name over this telemetry; expect benign hits until the selection is written"
+level: low
+tags:
+  - attack.t1578.003

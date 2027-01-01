@@ -1,0 +1,20 @@
+title: "T1621 Multi-Factor Authentication Request Generation over AWS:CloudTrail, which the corpus does not cover"
+id: 2f3cc0ac-4c4c-5192-936c-a6d12fb46868
+status: experimental
+description: "A starting rule, not a detection. netram measured 2 rules tagged T1621 (Multi-Factor Authentication Request Generation) and none of them carries a log source family MITRE's detection model names for it: MITRE names AWS:CloudTrail and the corpus carries no rule there. The keywords below are the technique's name and nothing else; write the fields this telemetry actually carries before you rely on this rule."
+references:
+  - https://attack.mitre.org/techniques/T1621/
+  - https://github.com/Samrudh2006/netram
+author: Samrudh Dwivedula
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  keywords:
+    - multi-factor authentication request generation
+  condition: keywords
+falsepositives:
+  - "A match on the technique's name over this telemetry; expect benign hits until the selection is written"
+level: low
+tags:
+  - attack.t1621

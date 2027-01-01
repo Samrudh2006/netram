@@ -1,0 +1,20 @@
+title: "T1098.005 Device Registration over m365:audit, which the corpus does not cover"
+id: 78d0f6c4-c475-5f84-b28c-90c7e92919fa
+status: experimental
+description: "A starting rule, not a detection. netram measured 1 rule tagged T1098.005 (Device Registration) and none of them carries a log source family MITRE's detection model names for it: MITRE names m365:audit and the corpus carries no rule there. The keywords below are the technique's name and nothing else; write the fields this telemetry actually carries before you rely on this rule."
+references:
+  - https://attack.mitre.org/techniques/T1098/005/
+  - https://github.com/Samrudh2006/netram
+author: Samrudh Dwivedula
+logsource:
+  product: m365
+  service: audit
+detection:
+  keywords:
+    - device registration
+  condition: keywords
+falsepositives:
+  - "A match on the technique's name over this telemetry; expect benign hits until the selection is written"
+level: low
+tags:
+  - attack.t1098.005

@@ -1,0 +1,20 @@
+title: "T1589 Gather Victim Identity Information over WinEventLog:Sysmon, which the corpus does not cover"
+id: 0e860382-64c9-50ea-a2e7-85e042d29e72
+status: experimental
+description: "A starting rule, not a detection. netram measured 1 rule tagged T1589 (Gather Victim Identity Information) and none of them carries a log source family MITRE's detection model names for it: MITRE names WinEventLog:Sysmon and the corpus carries no rule there. The keywords below are the technique's name and nothing else; write the fields this telemetry actually carries before you rely on this rule."
+references:
+  - https://attack.mitre.org/techniques/T1589/
+  - https://github.com/Samrudh2006/netram
+author: Samrudh Dwivedula
+logsource:
+  product: windows
+  service: sysmon
+detection:
+  keywords:
+    - gather victim identity information
+  condition: keywords
+falsepositives:
+  - "A match on the technique's name over this telemetry; expect benign hits until the selection is written"
+level: low
+tags:
+  - attack.t1589

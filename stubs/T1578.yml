@@ -1,0 +1,20 @@
+title: "T1578 Modify Cloud Compute Infrastructure over AWS:CloudTrail, which the corpus does not cover"
+id: 443f09c5-4499-5836-a714-257c6da177d5
+status: experimental
+description: "A starting rule, not a detection. netram measured 1 rule tagged T1578 (Modify Cloud Compute Infrastructure) and none of them carries a log source family MITRE's detection model names for it: MITRE names AWS:CloudTrail and the corpus carries no rule there. The keywords below are the technique's name and nothing else; write the fields this telemetry actually carries before you rely on this rule."
+references:
+  - https://attack.mitre.org/techniques/T1578/
+  - https://github.com/Samrudh2006/netram
+author: Samrudh Dwivedula
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  keywords:
+    - modify cloud compute infrastructure
+  condition: keywords
+falsepositives:
+  - "A match on the technique's name over this telemetry; expect benign hits until the selection is written"
+level: low
+tags:
+  - attack.t1578

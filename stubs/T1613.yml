@@ -1,0 +1,20 @@
+title: "T1613 Container and Resource Discovery over kubernetes:apiserver, which the corpus does not cover"
+id: b3f04865-b5f3-5110-8370-95206540403d
+status: experimental
+description: "A starting rule, not a detection. netram measured 1 rule tagged T1613 (Container and Resource Discovery) and none of them carries a log source family MITRE's detection model names for it: MITRE names kubernetes:apiserver and the corpus carries no rule there. The keywords below are the technique's name and nothing else; write the fields this telemetry actually carries before you rely on this rule."
+references:
+  - https://attack.mitre.org/techniques/T1613/
+  - https://github.com/Samrudh2006/netram
+author: Samrudh Dwivedula
+logsource:
+  product: kubernetes
+  service: apiserver
+detection:
+  keywords:
+    - container and resource discovery
+  condition: keywords
+falsepositives:
+  - "A match on the technique's name over this telemetry; expect benign hits until the selection is written"
+level: low
+tags:
+  - attack.t1613

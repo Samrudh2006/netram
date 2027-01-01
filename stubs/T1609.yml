@@ -1,0 +1,20 @@
+title: "T1609 Container Administration Command over kubernetes:audit, which the corpus does not cover"
+id: 0eaedf1c-53b7-531c-b99a-4cbaa060d3ec
+status: experimental
+description: "A starting rule, not a detection. netram measured 3 rules tagged T1609 (Container Administration Command) and none of them carries a log source family MITRE's detection model names for it: MITRE names kubernetes:audit and the corpus carries no rule there. The keywords below are the technique's name and nothing else; write the fields this telemetry actually carries before you rely on this rule."
+references:
+  - https://attack.mitre.org/techniques/T1609/
+  - https://github.com/Samrudh2006/netram
+author: Samrudh Dwivedula
+logsource:
+  product: kubernetes
+  service: audit
+detection:
+  keywords:
+    - container administration command
+  condition: keywords
+falsepositives:
+  - "A match on the technique's name over this telemetry; expect benign hits until the selection is written"
+level: low
+tags:
+  - attack.t1609

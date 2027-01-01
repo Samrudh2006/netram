@@ -1,0 +1,20 @@
+title: "T1484.002 Trust Modification over azure:signinlogs, which the corpus does not cover"
+id: 0eb14ebf-ea41-572d-8d41-fc6b711554d0
+status: experimental
+description: "A starting rule, not a detection. netram measured 1 rule tagged T1484.002 (Trust Modification) and none of them carries a log source family MITRE's detection model names for it: MITRE names azure:signinlogs and the corpus carries no rule there. The keywords below are the technique's name and nothing else; write the fields this telemetry actually carries before you rely on this rule."
+references:
+  - https://attack.mitre.org/techniques/T1484/002/
+  - https://github.com/Samrudh2006/netram
+author: Samrudh Dwivedula
+logsource:
+  product: azure
+  service: signinlogs
+detection:
+  keywords:
+    - trust modification
+  condition: keywords
+falsepositives:
+  - "A match on the technique's name over this telemetry; expect benign hits until the selection is written"
+level: low
+tags:
+  - attack.t1484.002
