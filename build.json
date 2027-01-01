@@ -1,7 +1,7 @@
 {
   "files": {
     "FACTS.md": "3fd35e792f2559377fcf590b58958bf19f34aa4124e83ea936912b5b65d4b2b2",
-    "README.md": "0cd686336c61b9cd8e8460779319e53a1cf010431e023f2a7b140ce018762c6e",
+    "README.md": "61d24a790fd1a0a9da9b5ab051d3b6f1b564e04f1bd19e193788dfc7581e1d5e",
     "app.js": "2c38b8f2dcf269e083cc4dcd3d44a81c2c7d29ab021e97966e98e383d404a7ae",
     "data/attack.json": "249f929f330226465ee2f28410a764d199cd4429154ffb788d68a59b1a60ffa1",
     "data/components.json": "76a30a4cc67840cea3f5ade63a5c8accb0b24b2fedf7c985de4ada3c69a3ccf3",
@@ -10,9 +10,9 @@
     "results/measurement.json": "7a29fdbfd78fa5af8b5d3bb93ad4ac7ca0ae4a09cd52d8622c458fe49e44f9a0",
     "style.css": "003c2eff65e00e47bf53e4b090df04df61b0a245c70f2c7f0d62f7f4633e715b"
   },
-  "generated": "2027-01-01T09:56:21Z",
+  "generated": "2027-01-01T10:01:07Z",
   "note": "The files listed here match commit <sha> byte for byte. build.json cannot name the commit that contains it, and the page's build meta tag is filled from this file at load, so those two are the only things outside the named commit.",
-  "sha": "28940ed46cced7c986c52fe19acb5be43a672786",
-  "short": "28940ed",
-  "tree": "33416da7784f29153d5c1bfce0efa44ed5a72cd6"
+  "sha": "b7cf5a349244c99bd59f49b4b3f55c90494aa37f",
+  "short": "b7cf5a3",
+  "tree": "5bd0b49b2e90644b3e61022aaab2a0fa0bc434c7"
 }
