@@ -42,6 +42,12 @@ jobs:
         run: python3 tools/stamp.py --check
       - name: the served files match the commit build.json names
         run: python3 tools/build_info.py --check
+      # A different question from build_info.py: that one asks whether the served files are the
+      # ones the named commit built, this asks whether every tracked path on disk is the blob the
+      # index holds. git's stat cache calls a same-length edit clean, and a deleted path is not a
+      # content comparison at all, so neither shows up in git status.
+      - name: every tracked path on disk is the blob the index holds
+        run: python3 tools/check_worktree_matches_index.py
 
       # The check's index is written from the two data files, so it is checked against them
       # rather than regenerated silently; ask_check also proves the command line and the page
